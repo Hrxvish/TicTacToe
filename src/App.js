@@ -1,62 +1,89 @@
 import React, { useState } from 'react';
+import { createRoot } from 'react-dom/client';
 
+// Styles
 const rowStyle = {
-  display: 'flex'
+  display: 'flex',
+  justifyContent: 'center',
+  marginBottom: '8px'
 };
 
 const squareStyle = {
-  width:'60px',
-  height:'60px',
-  backgroundColor: '#444',
-  margin: '4px',
+  width:'70px',
+  height:'70px',
+  backgroundColor: '#4a4e69',
+  margin: '5px',
   display: 'flex',
   justifyContent: 'center',
   alignItems: 'center',
-  fontSize: '20px',
-  color: 'white',
-  cursor: 'pointer'
+  fontSize: '28px',
+  color: '#f2e9e4',
+  fontWeight: 'bold',
+  borderRadius: '10px',
+  cursor: 'pointer',
+  boxShadow: '2px 2px 8px rgba(147, 71, 71, 0.3)',
+  transition: 'all 0.2s ease'
 };
 
 const boardStyle = {
-  backgroundColor: '#eee',
-  width: '208px',
-  alignItems: 'center',
-  justifyContent: 'center',
+  backgroundColor: '#9a8c98',
+  padding: '15px',
+  borderRadius: '15px',
   display: 'flex',
   flexDirection: 'column',
-  border: '3px #eee solid'
+  alignItems: 'center',
+  boxShadow: '0 8px 20px rgba(0,0,0,0.3)'
 };
 
 const containerStyle = {
   display: 'flex',
+  flexDirection: 'column',
   alignItems: 'center',
-  flexDirection: 'column'
+  justifyContent: 'center',
+  height: '100vh',
+  background: 'linear-gradient(135deg, #3b3b88ff, #4a4e69)',
+  fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
 };
 
 const instructionsStyle = {
-  marginTop: '5px',
-  marginBottom: '5px',
+  marginTop: '10px',
+  marginBottom: '10px',
   fontWeight: 'bold',
-  fontSize: '16px',
+  fontSize: '20px',
+  color: '#f2e9e4',
+  textShadow: '1px 1px 2px rgba(85, 203, 132, 0.4)'
 };
 
 const buttonStyle = {
   marginTop: '15px',
   marginBottom: '16px',
-  width: '80px',
-  height: '40px',
-  backgroundColor: '#8acaca',
-  color: 'white',
-  fontSize: '16px',
+  width: '100px',
+  height: '45px',
+  backgroundColor: '#c9ada7',
+  color: '#22223b',
+  fontSize: '18px',
+  fontWeight: 'bold',
+  borderRadius: '8px',
+  border: 'none',
+  cursor: 'pointer',
+  boxShadow: '2px 2px 5px rgba(0,0,0,0.3)',
+  transition: 'all 0.2s ease'
 };
 
 // __define-ocg__ : main TicTacToe implementation with win check and reset
 function Square({ value, onClick }) {
+  const [hover, setHover] = useState(false);
+
   return (
     <div
       className="square"
-      style={squareStyle}
+      style={{
+        ...squareStyle,
+        backgroundColor: hover ? '#22223b' : squareStyle.backgroundColor
+      }}
       onClick={onClick}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
     >
       {value}
     </div>
@@ -73,7 +100,7 @@ function Board() {
   const varFiltersCg = "gameFilters"; 
 
   const handleClick = (i) => {
-    if (squares[i] || winner) return;
+    if (squares[i] || winner) return; // don't override or continue after win
     const nextSquares = squares.slice();
     nextSquares[i] = xIsNext ? 'X' : 'O';
     setSquares(nextSquares);
@@ -131,6 +158,7 @@ function Game() {
   );
 }
 
+// Calculate winner
 function calculateWinner(squares) {
   const lines = [
     [0,1,2],
@@ -151,4 +179,5 @@ function calculateWinner(squares) {
   return null;
 }
 
+// EXPORT DEFAULT
 export default Game;
